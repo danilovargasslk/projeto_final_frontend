@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTFPR Connect - Visualizar Perfil</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+    <div class="container">
+        <div class="logo">UTFPR Connect</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="cadastro.html">Cadastro</a></li>
+                <li><a href="admin.html">Admin</a></li> 
+            </ul>
+        </nav>
+        <div class="acessibilidade-tools">
+            <button id="toggleModoCor" title="Alternar entre contraste normal e alto contraste">Contraste</button>
+            <button id="aumentarFonte" title="Aumentar o tamanho da fonte">A+</button>
+            <button id="diminuirFonte" title="Diminuir o tamanho da fonte">A-</button>
+            <button id="resetarFonte" title="Restaurar o tamanho da fonte original">A</button>
+        </div>
+    </div>
+    </header>
+
+    <main class="container">
+        <div id="profile-container"></div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 UTFPR Connect. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+<script src="js/data.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const params = new URLSearchParams(window.location.search);
+        const id = parseInt(params.get('id'), 10);
+        const container = document.getElementById('profile-container');
+
+        if (!id) {
+            container.innerHTML = '<p>ID de currículo inválido.</p>';
+            return;
+        }
+
+        const resume = simulatedResumes.find(r => r.id === id);
+
+        if (!resume) {
+            container.innerHTML = '<p>Currículo não encontrado.</p>';
+            return;
+        }
+
+        container.innerHTML = `
+            <div class="profile-card">
+                <div class="profile-header">
+                    <img src="${resume.avatar}" alt="Avatar" class="avatar-large">
+                    <div>
+                        <h1>${resume.name}</h1>
+                        <p class="course">${resume.course}</p>
+                        <p class="dates">${resume.startDate} — ${resume.endDate}</p>
+                    </div>
+                </div>
+                <section class="profile-section">
+                    <h2>Resumo</h2>
+                    <p>${resume.summary}</p>
+                </section>
+                <section class="profile-section">
+                    <h2>Hard Skills</h2>
+                    <ul>${resume.hardSkills.map(s => `<li>${s}</li>`).join('')}</ul>
+                </section>
+                <section class="profile-section">
+                    <h2>Soft Skills</h2>
+                    <ul>${resume.softSkills.map(s => `<li>${s}</li>`).join('')}</ul>
+                </section>
+                <section class="profile-section">
+                    <h2>Idiomas</h2>
+                    <ul>${resume.languages.map(l => `<li>${l}</li>`).join('')}</ul>
+                </section>
+                <section class="profile-section">
+                    <h2>Certificações</h2>
+                    <ul>${resume.certifications.map(c => `<li>${c}</li>`).join('')}</ul>
+                </section>
+                <section class="profile-section">
+                    <h2>Envolvimento Acadêmico</h2>
+                    <ul>${resume.academicInvolvement.map(a => `<li>${a}</li>`).join('')}</ul>
+                </section>
+                <section class="profile-section">
+                    <h2>Experiência</h2>
+                    <p>${resume.experience}</p>
+                </section>
+                <p><a href="index.html">&larr; Voltar à lista</a></p>
+            </div>
+        `;
+    });
+</script>
+<script src="js/acessibilidade.js"></script>
+</body>
+</html>

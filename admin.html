@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTFPR Connect - Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+    <div class="container">
+        <div class="logo">UTFPR Connect</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="cadastro.html">Cadastro</a></li>
+                <li><a href="admin.html">Admin</a></li> 
+            </ul>
+        </nav>
+        <div class="acessibilidade-tools">
+            <button id="toggleModoCor" title="Alternar entre contraste normal e alto contraste">Contraste</button>
+            <button id="aumentarFonte" title="Aumentar o tamanho da fonte">A+</button>
+            <button id="diminuirFonte" title="Diminuir o tamanho da fonte">A-</button>
+            <button id="resetarFonte" title="Restaurar o tamanho da fonte original">A</button>
+        </div>
+    </div>
+    </header>
+
+    <main class="container login-cadastro-form">
+        <h1>Cadastro de Usuários Admin</h1>
+        <form id="cadastroForm">
+            <div class="form-group">
+                <label for="nome">Nome do Usuário:</label>
+                <input type="text" id="nome" name="nome" required>
+            </div>
+            <div class="form-group">
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <button type="submit" id="cadastrarBtn">cadastrar</button>
+            <button type="button" id="limparBtn">Limpar Campos</button>
+        </form>
+        
+        <hr style="margin: 30px 0;">
+        
+        <h2>Usuários Registrados</h2>
+        <div class="admin-toolbar">
+            
+            <input type="text" id="pesquisaInput" placeholder="Pesquisar (Nome ou E-mail)">
+            
+            <div class="group-buttons">
+                <button id="pesquisarBtn">Pesquisar</button>
+                <button id="limparPesquisaBtn">Limpar Pesquisa</button>
+            </div>
+            
+            <button id="excluirTodosBtn">Excluir Todos os Itens</button>
+        </div>
+        <ul id="listaUsuarios" style="margin-top: 20px; list-style-type: none; padding: 0;">
+        </ul>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 UTFPR Connect. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    <script src="js/acessibilidade.js"></script>
+    <script src="js/admin.js"></script> </body>
+</html>

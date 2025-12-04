@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTFPR Connect - Currículos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+    <div class="container">
+        <div class="logo">UTFPR Connect</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="cadastro.html">Cadastro</a></li>
+                <li><a href="admin.html">Admin</a></li> 
+            </ul>
+        </nav>
+        <div class="acessibilidade-tools">
+            <button id="toggleModoCor" title="Alternar entre contraste normal e alto contraste">Contraste</button>
+            <button id="aumentarFonte" title="Aumentar o tamanho da fonte">A+</button>
+            <button id="diminuirFonte" title="Diminuir o tamanho da fonte">A-</button>
+            <button id="resetarFonte" title="Restaurar o tamanho da fonte original">A</button>
+        </div>
+    </div>
+    </header>
+
+    <main class="container">
+        <h1>Currículos de Alunos da UTFPR-CP</h1>
+        <p class="subtitle">Encontre o talento certo para sua equipe.</p>
+
+        <section class="filters">
+            <!-- Filtros para recrutadores -->
+            <input type="text" placeholder="Habilidade (ex: Python, Design)">
+            <input type="text" placeholder="Curso (ex: Engenharia de Software)">
+            <button>Filtrar</button>
+        </section>
+
+        <section class="resume-list" id="resume-list">
+
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 UTFPR Connect. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+<script src="js/data.js"></script>
+    <script src="js/resumeStore.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const resumeList = document.getElementById('resume-list');
+            const saved = (typeof carregarResumesSalvos === 'function') ? carregarResumesSalvos() : [];
+            const allResumes = (Array.isArray(simulatedResumes) ? simulatedResumes.slice() : []).concat(saved);
+
+            allResumes.forEach(resume => {
+                const resumeCard = document.createElement('div');
+                resumeCard.classList.add('resume-card');
+                resumeCard.innerHTML = `
+                    <div class="resume-header">
+                        <img src="${resume.avatar || 'img/avatar_placeholder.png'}" alt="Foto do Aluno" class="avatar">
+                        <h2>${resume.name}</h2>
+                        <p class="course">${resume.course || ''}</p>
+                    </div>
+                    <div class="resume-body">
+                        <p class="summary">${resume.summary || ''}</p>
+                        <ul class="skills">
+                            ${Array.isArray(resume.hardSkills) ? resume.hardSkills.map(skill => `<li>${skill}</li>`).join('') : ''}
+                        </ul>
+                        <a href="visualizar_perfil.html?id=${resume.id}" class="view-profile">Ver Perfil</a>
+                    </div>
+                `;
+                resumeList.appendChild(resumeCard);
+            });
+        });
+    </script>
+    <script src="js/acessibilidade.js"></script>
+</body>
+</html>

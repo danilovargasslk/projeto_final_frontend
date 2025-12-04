@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTFPR Connect - Perfil do Estudante</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+    <div class="container">
+        <div class="logo">UTFPR Connect</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="cadastro.html">Cadastro</a></li>
+                <li><a href="admin.html">Admin</a></li> 
+            </ul>
+        </nav>
+        <div class="acessibilidade-tools">
+            <button id="toggleModoCor" title="Alternar entre contraste normal e alto contraste">Contraste</button>
+            <button id="aumentarFonte" title="Aumentar o tamanho da fonte">A+</button>
+            <button id="diminuirFonte" title="Diminuir o tamanho da fonte">A-</button>
+            <button id="resetarFonte" title="Restaurar o tamanho da fonte original">A</button>
+        </div>
+    </div>
+    </header>
+
+    <main class="container">
+        <h1>Meu Perfil e Cadastro de Currículo</h1>
+        <form class="resume-form">
+            <section class="personal-info">
+                <h2>Informações Pessoais</h2>
+                <div class="form-group">
+                    <label for="nome">Nome Completo:</label>
+                    <input type="text" id="nome" name="nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="curso">Curso:</label>
+                    <input type="text" id="curso" name="curso" required>
+                </div>
+                <div class="form-group">
+                    <label for="data-inicio">Data de Início do Curso:</label>
+                    <input type="date" id="data-inicio" name="data-inicio" required>
+                </div>
+                <div class="form-group">
+                    <label for="data-fim">Data de Conclusão Prevista:</label>
+                    <input type="date" id="data-fim" name="data-fim" required>
+                </div>
+                <div class="form-group">
+                    <label for="resumo">Resumo Profissional:</label>
+                    <textarea id="resumo" name="resumo" rows="5" placeholder="Fale sobre suas qualificações, objetivos e experiências..."></textarea>
+                </div>
+            </section>
+
+            <section class="skills-section">
+                <h2>Habilidades</h2>
+                <div class="form-group">
+                    <label for="hard-skills">Hard Skills (separar por vírgula):</label>
+                    <input type="text" id="hard-skills" name="hard-skills" placeholder="Ex: Python, SQL, HTML, CSS">
+                </div>
+                <div class="form-group">
+                    <label for="soft-skills">Soft Skills (separar por vírgula):</label>
+                    <input type="text" id="soft-skills" name="soft-skills" placeholder="Ex: Comunicação, Liderança, Resolução de Problemas">
+                </div>
+                <div class="form-group">
+                    <label for="idiomas">Idiomas (nível):</label>
+                    <input type="text" id="idiomas" name="idiomas" placeholder="Ex: Inglês (Avançado), Espanhol (Intermediário)">
+                </div>
+            </section>
+
+            <section class="experience-section">
+                <h2>Experiência Profissional/Acadêmica</h2>
+                <div class="form-group">
+                    <label for="experiencia">Descrição das Experiências:</label>
+                    <textarea id="experiencia" name="experiencia" rows="5" placeholder="Descreva suas experiências de trabalho, projetos, etc."></textarea>
+                </div>
+            </section>
+
+            <section class="academic-involvement">
+                <h2>Envolvimento Acadêmico/Empresas Júnior</h2>
+                <div class="form-group">
+                    <label for="academicos">Diretórios Acadêmicos/Empresas Júnior (separar por vírgula):</label>
+                    <input type="text" id="academicos" name="academicos" placeholder="Ex: DACOMP, DAELT, Ecomp Jr.">
+                </div>
+            </section>
+
+            <section class="certifications">
+                <h2>Certificações</h2>
+                <div class="form-group">
+                    <label for="certificacoes">Certificações (separar por vírgula):</label>
+                    <input type="text" id="certificacoes" name="certificacoes" placeholder="Ex: Certificação AWS, Curso de Machine Learning">
+                </div>
+            </section>
+
+            <button type="submit" class="submit-resume">Salvar Currículo</button>
+        </form>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 UTFPR Connect. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    <script src="js/resumeStore.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.querySelector('.resume-form');
+            const nomeInput = document.getElementById('nome');
+
+            // Preenche nome se usuário estiver logado
+            try {
+                const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado')) || null;
+                if (usuarioLogado && usuarioLogado.nome) {
+                    nomeInput.value = usuarioLogado.nome;
+                }
+            } catch (e) {
+                // ignore
+            }
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // Verifica se usuário está logado
+                const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado')) || null;
+                if (!usuarioLogado) {
+                    alert('Você precisa estar logado para salvar seu currículo.');
+                    window.location.href = 'login.html';
+                    return;
+                }
+
+                const resume = {
+                    id: (typeof gerarIdUnico === 'function') ? gerarIdUnico() : Date.now(),
+                    name: document.getElementById('nome').value.trim() || usuarioLogado.nome || 'Sem nome',
+                    course: document.getElementById('curso').value.trim(),
+                    avatar: 'img/avatar_placeholder.png',
+                    summary: document.getElementById('resumo').value.trim(),
+                    hardSkills: document.getElementById('hard-skills').value.split(',').map(s => s.trim()).filter(s => s),
+                    softSkills: document.getElementById('soft-skills').value.split(',').map(s => s.trim()).filter(s => s),
+                    languages: document.getElementById('idiomas').value.split(',').map(s => s.trim()).filter(s => s),
+                    certifications: document.getElementById('certificacoes').value.split(',').map(s => s.trim()).filter(s => s),
+                    academicInvolvement: document.getElementById('academicos').value.split(',').map(s => s.trim()).filter(s => s),
+                    experience: document.getElementById('experiencia').value.trim(),
+                    startDate: document.getElementById('data-inicio').value || '',
+                    endDate: document.getElementById('data-fim').value || ''
+                };
+
+                try {
+                    if (typeof salvarResume === 'function') {
+                        salvarResume(resume);
+                    } else {
+                        const arr = JSON.parse(localStorage.getItem('resumesSalvos') || '[]');
+                        arr.push(resume);
+                        localStorage.setItem('resumesSalvos', JSON.stringify(arr));
+                    }
+                    alert('Currículo salvo com sucesso! Você será redirecionado para a página inicial.');
+                    window.location.href = 'index.html';
+                } catch (err) {
+                    console.error(err);
+                    alert('Erro ao salvar currículo. Veja o console para detalhes.');
+                }
+            });
+        });
+    </script>
+    <script src="js/acessibilidade.js"></script>
+</body>
+</html>
